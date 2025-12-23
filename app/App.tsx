@@ -113,12 +113,12 @@ function App() {
       {/* Redirect authenticated users from login to dashboard */}
       <Route path="/login" element={
         authService.isAuthenticated() ?
-          <Navigate to="/" replace /> :
+          <Navigate to="/login" replace /> :
           <Login />
       } />
 
       {/* Catch all route */}
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   );
 }
