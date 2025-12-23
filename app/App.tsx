@@ -113,7 +113,7 @@ function App() {
       {/* Redirect authenticated users from login to dashboard */}
       <Route path="/login" element={
         authService.isAuthenticated() ?
-          <Navigate to="/login" replace /> :
+          <Navigate to="/dashboard" replace /> :
           <Login />
       } />
 
