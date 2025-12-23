@@ -144,7 +144,7 @@ export const studentService = {
     // Create new student
     createStudent: async (studentData: any) => {
         try {
-            const response = await api.post('/students', studentData);
+            const response = await api.post('/create/students', studentData);
             return response.data;
         } catch (error) {
             console.error('Error creating student:', error);
@@ -155,7 +155,7 @@ export const studentService = {
     // Update student
     updateStudent: async (id: number, studentData: any) => {
         try {
-            const response = await api.put(`/students/${id}`, studentData);
+            const response = await api.post(`/update/students/${id}`, studentData);
             return response.data;
         } catch (error) {
             console.error(`Error updating student ${id}:`, error);
@@ -166,7 +166,7 @@ export const studentService = {
     // Archive student (soft delete)
     archiveStudent: async (id: number) => {
         try {
-            const response = await api.post(`/students/${id}/archive`);
+            const response = await api.post(`/archive/students/${id}`);
             return response.data;
         } catch (error) {
             console.error(`Error archiving student ${id}:`, error);

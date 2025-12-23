@@ -23,6 +23,7 @@ const Login = () => {
 
         try {
             await authService.login(email, password);
+            alert("sucess")
             navigate('/dashboard');
         } catch (err: any) {
             if (err.response?.status === 401) {

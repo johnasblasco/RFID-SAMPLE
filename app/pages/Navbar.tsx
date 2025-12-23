@@ -28,7 +28,7 @@ const Navbar = () => {
     const navigate = useNavigate();
 
     const navigation = [
-        { name: 'Dashboard', href: '/', icon: Home },
+        { name: 'Dashboard', href: '/dashboard', icon: Home },
         { name: 'Kiosk', href: '/kiosk', icon: ScanLine },
         { name: 'Students', href: '/students', icon: Users },
     ];

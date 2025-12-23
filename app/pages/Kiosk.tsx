@@ -1,13 +1,11 @@
 import { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   Scan,
-  Clock,
   CheckCircle2,
   XCircle,
   User,
@@ -15,13 +13,9 @@ import {
   Hash,
   Users,
   Radio,
-  Waves,
   Fingerprint,
   ChevronLeft,
-  AlertTriangle,
   Info,
-  Shield,
-  Cpu
 } from "lucide-react";
 import { attendanceService, dashboardService, studentService } from '@/services/api';
 import type { Student } from '@/services/api';
@@ -185,7 +179,7 @@ const Kiosk = () => {
   };
 
   const handleExitKiosk = () => {
-    navigate('/');
+    navigate('/dashboard');
   };
 
   const handleScreenClick = () => {

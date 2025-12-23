@@ -1,10 +1,9 @@
-import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation, Link } from "react-router-dom";
 import Kiosk from "./pages/Kiosk";
 import StudentList from "./pages/Student";
 import Login from "./pages/Login";
 import Navbar from "./pages/Navbar";
 import { authService } from "@/services/api";
-import ProtectedRoute from "./components/ProtectedRoute";
 
 // Main Layout with Navbar
 const MainLayout = ({ children }: { children: React.ReactNode }) => {
@@ -35,24 +34,22 @@ function App() {
 
       {/* Kiosk Mode - Full screen, no navbar */}
       <Route path="/kiosk" element={
-        <ProtectedRoute>
-          <div className="kiosk-mode">
-            <Kiosk />
-          </div>
-        </ProtectedRoute>
+
+        <div className="kiosk-mode">
+          <Kiosk />
+        </div>
       } />
 
       {/* Student Management */}
       <Route path="/students" element={
-        <ProtectedRoute>
-          <MainLayout>
-            <StudentList />
-          </MainLayout>
-        </ProtectedRoute>
+
+        <MainLayout>
+          <StudentList />
+        </MainLayout>
       } />
 
       {/* Dashboard */}
-      <Route path="/" element={
+      <Route path="/dashboard" element={
         authService.isAuthenticated() ? (
           <MainLayout>
             <div className="text-center py-6 md:py-10">
@@ -69,8 +66,8 @@ function App() {
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
-                <a
-                  href="/students"
+                <Link
+                  to="/students"
                   className="group p-6 bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg hover:border-blue-300 transition-all duration-300 text-left no-underline"
                 >
                   <div className="flex items-center gap-4">
@@ -84,10 +81,10 @@ function App() {
                       <p className="text-sm text-slate-500">View, add, edit student records</p>
                     </div>
                   </div>
-                </a>
+                </Link>
 
-                <a
-                  href="/kiosk"
+                <Link
+                  to="/kiosk"
                   className="group p-6 bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg hover:border-purple-300 transition-all duration-300 text-left no-underline"
                 >
                   <div className="flex items-center gap-4">
@@ -101,7 +98,7 @@ function App() {
                       <p className="text-sm text-slate-500">Full-screen attendance scanner</p>
                     </div>
                   </div>
-                </a>
+                </Link>
               </div>
             </div>
           </MainLayout>

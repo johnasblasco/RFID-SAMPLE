@@ -21,7 +21,6 @@ import {
     Download,
     RefreshCw,
     CheckCircle,
-    XCircle,
     Trash2,
     Undo
 } from 'lucide-react';
